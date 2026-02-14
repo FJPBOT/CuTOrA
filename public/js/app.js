@@ -446,9 +446,9 @@
 
                 var icon = L.divIcon({
                     className: 'player-marker-icon',
-                    html: '<div style="background:' + p.color + ';width:16px;height:16px;border-radius:50%;border:2px solid #fff;"></div>',
-                    iconSize: [16, 16],
-                    iconAnchor: [8, 8]
+                    html: '<div style="background:' + p.color + ';width:48px;height:48px;border-radius:50%;border:3px solid #fff;"></div>',
+                    iconSize: [48, 48],
+                    iconAnchor: [24, 24]
                 });
 
                 var marker = L.marker(latlng, {
@@ -459,7 +459,7 @@
                 marker.bindTooltip(escapeHtml(p.name), {
                     permanent: true,
                     direction: 'top',
-                    offset: [0, -10],
+                    offset: [0, -26],
                     className: 'leaflet-tooltip'
                 });
 
@@ -558,8 +558,8 @@
                 var icon = L.divIcon({
                     className: 'custom-marker',
                     html: '<div class="marker-pin" style="background:#e74c3c;"></div>',
-                    iconSize: [20, 20],
-                    iconAnchor: [10, 20]
+                    iconSize: [60, 60],
+                    iconAnchor: [30, 60]
                 });
 
                 var marker = L.marker(latlng, {
@@ -589,7 +589,7 @@
                 popup += '<button onclick="window._cutora.delMarker(' + m.id + ')" class="delete-btn">Borrar</button>';
 
                 marker.bindPopup(popup);
-                marker.bindTooltip(escapeHtml(m.text), { direction: 'top', offset: [0, -20] });
+                marker.bindTooltip(escapeHtml(m.text), { direction: 'top', offset: [0, -60] });
                 markerLayerGroup.addLayer(marker);
 
                 var div = document.createElement('div');

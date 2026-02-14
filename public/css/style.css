@@ -1,0 +1,515 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #121212;
+    color: #e0e0e0;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* ===== LOGIN ===== */
+
+#login-overlay {
+    position: fixed;
+    inset: 0;
+    background: #0a0a0f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+}
+
+.login-box {
+    background: #1a1a2e;
+    border: 1px solid #2a2a3e;
+    border-radius: 12px;
+    padding: 48px 40px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+}
+
+.login-box h1 {
+    font-size: 2.4rem;
+    color: #c0392b;
+    margin-bottom: 8px;
+    letter-spacing: 4px;
+    font-weight: 700;
+}
+
+.login-subtitle {
+    color: #888;
+    font-size: 0.85rem;
+    margin-bottom: 32px;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 12px 16px;
+    background: #2a2a3e;
+    border: 1px solid #3a3a4e;
+    border-radius: 6px;
+    color: #e0e0e0;
+    font-size: 1rem;
+    margin-bottom: 16px;
+    text-align: center;
+    letter-spacing: 2px;
+}
+
+.login-box input:focus {
+    outline: none;
+    border-color: #c0392b;
+}
+
+.login-box button {
+    width: 100%;
+    padding: 12px;
+    background: #c0392b;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.login-box button:hover {
+    background: #e74c3c;
+}
+
+.error {
+    color: #e74c3c;
+    margin-top: 12px;
+    font-size: 0.9rem;
+    min-height: 1.2em;
+}
+
+/* ===== APP LAYOUT ===== */
+
+#app {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+}
+
+#map-container {
+    flex: 1;
+    position: relative;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+    background: #1a1a1a;
+}
+
+#cursor-coords {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background: rgba(0, 0, 0, 0.75);
+    color: #e0e0e0;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-family: monospace;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+#mode-indicator {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(192, 57, 43, 0.9);
+    color: #fff;
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+/* ===== SIDEBAR ===== */
+
+#sidebar {
+    width: 320px;
+    min-width: 320px;
+    background: #1a1a1a;
+    border-left: 1px solid #2a2a2a;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid #2a2a2a;
+}
+
+.sidebar-header h2 {
+    color: #c0392b;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+}
+
+.sidebar-section {
+    padding: 14px 20px;
+    border-bottom: 1px solid #2a2a2a;
+}
+
+.sidebar-section h3 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* ===== INPUTS ===== */
+
+#sidebar input[type="text"],
+#sidebar input[type="number"] {
+    width: 100%;
+    padding: 8px 12px;
+    background: #2a2a2a;
+    border: 1px solid #3a3a3a;
+    border-radius: 4px;
+    color: #e0e0e0;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+
+#sidebar input:focus {
+    outline: none;
+    border-color: #c0392b;
+}
+
+.coord-inputs {
+    display: flex;
+    gap: 8px;
+}
+
+.coord-field {
+    flex: 1;
+}
+
+.coord-field label {
+    display: block;
+    font-size: 0.75rem;
+    color: #888;
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+/* ===== BUTTONS ===== */
+
+.btn-primary {
+    width: 100%;
+    padding: 8px 12px;
+    background: #c0392b;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+    background: #e74c3c;
+}
+
+.btn-small {
+    padding: 3px 10px;
+    background: #2a2a2a;
+    color: #aaa;
+    border: 1px solid #3a3a3a;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.75rem;
+}
+
+.btn-small:hover {
+    background: #3a3a3a;
+    color: #fff;
+}
+
+.btn-group {
+    display: flex;
+    gap: 4px;
+}
+
+.btn-group button {
+    flex: 1;
+    padding: 6px 8px;
+    background: #2a2a2a;
+    color: #aaa;
+    border: 1px solid #3a3a3a;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.15s;
+}
+
+.btn-group button:hover {
+    background: #3a3a3a;
+    color: #fff;
+}
+
+.btn-group button.active {
+    background: #c0392b;
+    color: #fff;
+    border-color: #c0392b;
+}
+
+.btn-tool {
+    flex: 1;
+    padding: 8px;
+    background: #2a2a2a;
+    color: #ccc;
+    border: 1px solid #3a3a3a;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+.btn-tool:hover {
+    background: #3a3a3a;
+    color: #fff;
+    border-color: #555;
+}
+
+.btn-cancel {
+    width: 100%;
+    padding: 8px 12px;
+    background: #2a2a2a;
+    color: #aaa;
+    border: 1px solid #3a3a3a;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+.btn-cancel:hover {
+    background: #3a3a3a;
+    color: #fff;
+}
+
+/* ===== LISTS ===== */
+
+.item-list {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.player-item,
+.marker-item,
+.line-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px;
+    border-radius: 4px;
+    margin-bottom: 2px;
+    font-size: 0.85rem;
+    cursor: default;
+}
+
+.player-item:hover,
+.marker-item:hover,
+.line-item:hover {
+    background: #2a2a2a;
+}
+
+.marker-item,
+.line-item {
+    cursor: pointer;
+}
+
+.player-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.player-name {
+    font-weight: 600;
+    color: #e0e0e0;
+}
+
+.player-coords {
+    color: #888;
+    font-size: 0.8rem;
+    font-family: monospace;
+}
+
+.player-dist {
+    width: 100%;
+    color: #aaa;
+    font-size: 0.78rem;
+    padding-left: 16px;
+}
+
+.marker-text {
+    font-weight: 600;
+    color: #e74c3c;
+}
+
+.marker-info {
+    color: #888;
+    font-size: 0.78rem;
+}
+
+.line-item span {
+    color: #aaa;
+}
+
+/* ===== MAP MARKERS ===== */
+
+.custom-marker {
+    background: none;
+    border: none;
+}
+
+.marker-pin {
+    width: 12px;
+    height: 12px;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    margin: -10px 0 0 -6px;
+    border: 2px solid #fff;
+}
+
+/* ===== POPUP ===== */
+
+.leaflet-popup-content-wrapper {
+    background: #1a1a2e;
+    color: #e0e0e0;
+    border-radius: 6px;
+    border: 1px solid #3a3a3a;
+}
+
+.leaflet-popup-tip {
+    background: #1a1a2e;
+    border: 1px solid #3a3a3a;
+}
+
+.leaflet-popup-content {
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.delete-btn {
+    margin-top: 6px;
+    padding: 4px 12px;
+    background: #c0392b;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+.delete-btn:hover {
+    background: #e74c3c;
+}
+
+/* ===== LEAFLET OVERRIDES ===== */
+
+.leaflet-control-zoom a {
+    background: #1a1a2e !important;
+    color: #e0e0e0 !important;
+    border-color: #3a3a3a !important;
+}
+
+.leaflet-control-zoom a:hover {
+    background: #2a2a3e !important;
+}
+
+.leaflet-tooltip {
+    background: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    border: 1px solid #555;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 2px 8px;
+}
+
+.leaflet-tooltip-top:before {
+    border-top-color: rgba(0, 0, 0, 0.8);
+}
+
+/* ===== SCROLLBAR ===== */
+
+#sidebar::-webkit-scrollbar,
+.item-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+#sidebar::-webkit-scrollbar-track,
+.item-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#sidebar::-webkit-scrollbar-thumb,
+.item-list::-webkit-scrollbar-thumb {
+    background: #3a3a3a;
+    border-radius: 3px;
+}
+
+/* ===== CITY LABELS ===== */
+
+.city-label {
+    background: none !important;
+    border: none !important;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.city-label span {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 11px;
+    font-weight: 600;
+    text-shadow: 1px 1px 3px #000, -1px -1px 3px #000, 0 0 6px #000;
+    letter-spacing: 0.5px;
+}
+
+/* ===== COORDINATE EDGE LABELS ===== */
+
+.coord-label {
+    background: none !important;
+    border: none !important;
+    pointer-events: none;
+}
+
+.coord-label span {
+    color: rgba(255, 255, 100, 0.7);
+    font-size: 10px;
+    font-family: monospace;
+    font-weight: 700;
+    text-shadow: 1px 1px 2px #000, -1px -1px 2px #000;
+}
+
+/* ===== PLAYER MARKER ICON ===== */
+
+.player-marker-icon {
+    background: none !important;
+    border: none !important;
+}
